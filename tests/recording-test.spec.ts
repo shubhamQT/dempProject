@@ -11,7 +11,7 @@ test('record from recorder', { tag: ["@recorder-import","@P1","@case-record-from
   await test.step('Click — Click "Careers"', async () => {
     await careersPage.clickCareers();
   });
-  await test.step('Click — Click "EXPLORE JOBS"', async () => {
+  await test.step('Click — Click "Explore Jobs"', async () => {
     await careersPage.clickEXPLOREJobs();
   });
   await test.step('Fill — Enter "qa" in "Job Title"', async () => {
