@@ -42,12 +42,12 @@ import {
 
 export class CareersPage {
   private static readonly L = {
-    careers: { strategy: 'role' as const, value: 'Careers', actionKind: 'link' as const },
-    eXPLOREJobs: { strategy: 'role' as const, value: 'EXPLORE JOBS', actionKind: 'link' as const },
+    careers: { strategy: 'role' as const, value: 'Careers', role: 'link', actionKind: 'link' as const },
+    eXPLOREJobs: { strategy: 'text' as const, value: 'Explore Jobs', actionKind: 'link' as const },
     jobTitle: { strategy: 'placeholder' as const, value: 'Job Title', role: 'textbox', actionKind: 'textbox' as const },
     jobLocations: { strategy: 'css' as const, value: '#select2-locationDropdown-container', role: 'textbox', actionKind: 'textbox' as const },
-    sEARCH: { strategy: 'role' as const, value: 'SEARCH', role: 'button', actionKind: 'button' as const },
-    vIEWDetails: { strategy: 'role' as const, value: 'VIEW DETAILS', role: 'link', actionKind: 'link' as const },
+    sEARCH: { strategy: 'role' as const, value: 'Search', role: 'button', actionKind: 'button' as const },
+    vIEWDetails: { strategy: 'role' as const, value: 'View Details', role: 'link', actionKind: 'link' as const },
   } as const;
 
   constructor(private readonly page: Page) {}
@@ -505,5 +505,4 @@ export class CareersPage {
   async expectVIEWDetailsCount(count: number, timeoutMs = 30_000): Promise<void> {
     await expectCount(webLocator(this.page, CareersPage.L.vIEWDetails), count, timeoutMs);
   }
-
 }
