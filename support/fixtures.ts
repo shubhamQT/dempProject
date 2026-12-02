@@ -1,4 +1,5 @@
 import { test as base, expect } from "@playwright/test";
+import { CareersPage } from "../pageobjects/CareersPage";
 import { CartPage } from "../pageobjects/CartPage";
 import { CheckoutCompletePage } from "../pageobjects/CheckoutCompletePage";
 import { CheckoutStepOnePage } from "../pageobjects/CheckoutStepOnePage";
@@ -8,6 +9,7 @@ import { LoginPage } from "../pageobjects/LoginPage";
 import { ProductsPage } from "../pageobjects/ProductsPage";
 
 type AppFixtures = {
+  careersPage: CareersPage;
   cartPage: CartPage;
   checkoutCompletePage: CheckoutCompletePage;
   checkoutStepOnePage: CheckoutStepOnePage;
@@ -18,6 +20,9 @@ type AppFixtures = {
 };
 
 export const test = base.extend<AppFixtures>({
+  careersPage: async ({ page }, use) => {
+    await use(new CareersPage(page));
+  },
   cartPage: async ({ page }, use) => {
     await use(new CartPage(page));
   },
