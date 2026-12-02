@@ -15,6 +15,7 @@ import {
   expectFocused,
   expectHidden,
   expectPageTitle,
+  expectPageUrl,
   expectSelected,
   expectText,
   expectUnchecked,
