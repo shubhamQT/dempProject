@@ -329,7 +329,7 @@ test.describe('Saucedemo Main Functionalities', () => {
     await test.step('Assert visible — Login button visible', async () => { await loginPage.expectLoginButtonVisible(); });
   });
 
-  test('Login with uppercase username fails with mismatch error', { tag: ["@recorder-import","@P1","@case-Login-with-uppercase-username-fails-with-mismatch-error-1796206690779","@req-d64c7581-d0e0-4d7d-9ee2-d71d325431b7"] }, async ({ page, careersPage }) => {
+  test('Login with uppercase username fails with mismatch error', { tag: ["@recorder-import","@P1","@case-Login-with-uppercase-username-fails-with-mismatch-error-1796206766751","@req-d64c7581-d0e0-4d7d-9ee2-d71d325431b7"] }, async ({ page, careersPage }) => {
   await test.step('Navigate to URL — navigate to https://qtsolv.com', async () => {
     await page.goto('https://qtsolv.com');
   });

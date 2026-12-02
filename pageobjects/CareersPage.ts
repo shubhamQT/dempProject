@@ -78,7 +78,6 @@ export class CareersPage {
     await expectVisible(webLocator(this.page, CareersPage.L.eXPLOREJobs), timeoutMs, soft);
   }
 
-
   async doubleClickCareers(): Promise<void> {
     await doubleClickWhenVisible(webLocator(this.page, CareersPage.L.careers));
   }
@@ -182,5 +181,3 @@ export class CareersPage {
   async scrollEXPLOREJobsIntoView(): Promise<void> {
     await scrollIntoViewWhenVisible(webLocator(this.page, CareersPage.L.eXPLOREJobs));
   }
-
-}
