@@ -1,0 +1,64 @@
+{
+  "id": "c7646d32-a31a-446e-a6ee-d7e375546dd4",
+  "testPlanId": "d96303f3-350f-4bc9-949d-a900ccf7252d",
+  "requirementId": "d64c7581-d0e0-4d7d-9ee2-d71d325431b7",
+  "suiteName": "Saucedemo Smoke - Negative Scenarios",
+  "case": {
+    "id": "c7646d32-a31a-446e-a6ee-d7e375546dd4",
+    "title": "Login with locked_out_user shows locked out message",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "tc05_s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Saucedemo",
+        "value": "https://www.saucedemo.com/"
+      },
+      {
+        "id": "tc05_s2",
+        "action": "fill",
+        "targetDescription": "Enter locked out username",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillUsername",
+        "value": "locked_out_user"
+      },
+      {
+        "id": "tc05_s3",
+        "action": "fill",
+        "targetDescription": "Enter valid password",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillPassword",
+        "value": "secret_sauce"
+      },
+      {
+        "id": "tc05_s4",
+        "action": "tap",
+        "targetDescription": "Click Login button",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "clickLoginButton"
+      },
+      {
+        "id": "tc05_s5",
+        "action": "waitForVisible",
+        "targetDescription": "Login error container",
+        "locatorHint": "[data-test='error']",
+        "value": "5000"
+      },
+      {
+        "id": "tc05_s6",
+        "action": "assertContainsText",
+        "targetDescription": "Assert locked out message",
+        "locatorHint": "[data-test='error']",
+        "assertion": "Epic sadface: Sorry, this user has been locked out."
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

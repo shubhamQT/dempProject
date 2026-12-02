@@ -1,0 +1,64 @@
+{
+  "id": "71f267e9-05e1-46f0-a0e2-75d502aa9e6e",
+  "testPlanId": "d96303f3-350f-4bc9-949d-a900ccf7252d",
+  "requirementId": "d64c7581-d0e0-4d7d-9ee2-d71d325431b7",
+  "suiteName": "Saucedemo Smoke - Negative Scenarios",
+  "case": {
+    "id": "71f267e9-05e1-46f0-a0e2-75d502aa9e6e",
+    "title": "Login with SQL injection payload is rejected with mismatch error",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "tc06_s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Saucedemo",
+        "value": "https://www.saucedemo.com/"
+      },
+      {
+        "id": "tc06_s2",
+        "action": "fill",
+        "targetDescription": "Enter SQLi username",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillUsername",
+        "value": "' OR '1'='1"
+      },
+      {
+        "id": "tc06_s3",
+        "action": "fill",
+        "targetDescription": "Enter SQLi password",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillPassword",
+        "value": "' OR '1'='1"
+      },
+      {
+        "id": "tc06_s4",
+        "action": "tap",
+        "targetDescription": "Click Login button",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "clickLoginButton"
+      },
+      {
+        "id": "tc06_s5",
+        "action": "waitForVisible",
+        "targetDescription": "Login error container",
+        "locatorHint": "[data-test='error']",
+        "value": "5000"
+      },
+      {
+        "id": "tc06_s6",
+        "action": "assertContainsText",
+        "targetDescription": "Assert mismatch error",
+        "locatorHint": "[data-test='error']",
+        "assertion": "Epic sadface: Username and password do not match any user in this service"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

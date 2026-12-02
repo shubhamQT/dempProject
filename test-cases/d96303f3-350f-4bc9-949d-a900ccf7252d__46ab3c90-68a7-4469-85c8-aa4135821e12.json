@@ -1,0 +1,108 @@
+{
+  "id": "46ab3c90-68a7-4469-85c8-aa4135821e12",
+  "testPlanId": "d96303f3-350f-4bc9-949d-a900ccf7252d",
+  "requirementId": "d64c7581-d0e0-4d7d-9ee2-d71d325431b7",
+  "suiteName": "Saucedemo Smoke - Negative Scenarios",
+  "case": {
+    "id": "46ab3c90-68a7-4469-85c8-aa4135821e12",
+    "title": "Checkout Step One missing last name shows 'Last Name is required'",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "tc16_s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Saucedemo",
+        "value": "https://www.saucedemo.com/"
+      },
+      {
+        "id": "tc16_s2",
+        "action": "fill",
+        "targetDescription": "Enter valid username",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillUsername",
+        "value": "standard_user"
+      },
+      {
+        "id": "tc16_s3",
+        "action": "fill",
+        "targetDescription": "Enter valid password",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillPassword",
+        "value": "secret_sauce"
+      },
+      {
+        "id": "tc16_s4",
+        "action": "tap",
+        "targetDescription": "Click Login button",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "clickLoginButton"
+      },
+      {
+        "id": "tc16_s5",
+        "action": "tap",
+        "targetDescription": "Add Backpack to cart",
+        "screenName": "ProductsPage",
+        "pageObjectMethod": "clickAddBackpack"
+      },
+      {
+        "id": "tc16_s6",
+        "action": "tap",
+        "targetDescription": "Open Cart",
+        "screenName": "ProductsPage",
+        "pageObjectMethod": "clickCartLink"
+      },
+      {
+        "id": "tc16_s7",
+        "action": "tap",
+        "targetDescription": "Click Checkout",
+        "screenName": "CartPage",
+        "pageObjectMethod": "clickCheckoutSauceLabsBackpack"
+      },
+      {
+        "id": "tc16_s8",
+        "action": "fill",
+        "targetDescription": "Enter first name",
+        "screenName": "CheckoutStepOnePage",
+        "pageObjectMethod": "fillFirstname",
+        "value": "John"
+      },
+      {
+        "id": "tc16_s9",
+        "action": "fill",
+        "targetDescription": "Enter postal code",
+        "screenName": "CheckoutStepOnePage",
+        "pageObjectMethod": "fillPostalcode",
+        "value": "12345"
+      },
+      {
+        "id": "tc16_s10",
+        "action": "tap",
+        "targetDescription": "Continue with missing last name",
+        "screenName": "CheckoutStepOnePage",
+        "pageObjectMethod": "clickContinue"
+      },
+      {
+        "id": "tc16_s11",
+        "action": "waitForVisible",
+        "targetDescription": "Checkout error container",
+        "locatorHint": "[data-test='error']",
+        "value": "5000"
+      },
+      {
+        "id": "tc16_s12",
+        "action": "assertContainsText",
+        "targetDescription": "Assert last name required",
+        "locatorHint": "[data-test='error']",
+        "assertion": "Error: Last Name is required"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

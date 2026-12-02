@@ -1,0 +1,1102 @@
+{
+  "id": "d96303f3-350f-4bc9-949d-a900ccf7252d",
+  "requirementId": "d64c7581-d0e0-4d7d-9ee2-d71d325431b7",
+  "model": "gpt-5",
+  "createdAt": "2026-12-02T06:47:12.015Z",
+  "plan": {
+    "version": 1,
+    "suiteName": "Saucedemo Smoke - Negative Scenarios",
+    "cases": [
+      {
+        "id": "ee039c25-bdb7-4c47-9bd6-78b604fc8ea3",
+        "title": "Login with both fields empty shows 'Username is required'",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc01_s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Saucedemo",
+            "value": "https://www.saucedemo.com/"
+          },
+          {
+            "id": "tc01_s2",
+            "action": "tap",
+            "targetDescription": "Click Login button",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "clickLoginButton"
+          },
+          {
+            "id": "tc01_s3",
+            "action": "waitForVisible",
+            "targetDescription": "Login error container",
+            "locatorHint": "[data-test='error']",
+            "value": "5000"
+          },
+          {
+            "id": "tc01_s4",
+            "action": "assertContainsText",
+            "targetDescription": "Assert error text",
+            "locatorHint": "[data-test='error']",
+            "assertion": "Epic sadface: Username is required"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "7ace31b7-2da2-41e1-89d6-e33cf4ad74eb",
+        "title": "Login with missing password shows 'Password is required'",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc02_s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Saucedemo",
+            "value": "https://www.saucedemo.com/"
+          },
+          {
+            "id": "tc02_s2",
+            "action": "fill",
+            "targetDescription": "Enter username",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillUsername",
+            "value": "standard_user"
+          },
+          {
+            "id": "tc02_s3",
+            "action": "tap",
+            "targetDescription": "Click Login button",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "clickLoginButton"
+          },
+          {
+            "id": "tc02_s4",
+            "action": "waitForVisible",
+            "targetDescription": "Login error container",
+            "locatorHint": "[data-test='error']",
+            "value": "5000"
+          },
+          {
+            "id": "tc02_s5",
+            "action": "assertContainsText",
+            "targetDescription": "Assert error text",
+            "locatorHint": "[data-test='error']",
+            "assertion": "Epic sadface: Password is required"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "5ef62ac7-5743-4a0b-844a-1d061c387add",
+        "title": "Login with missing username shows 'Username is required'",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc03_s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Saucedemo",
+            "value": "https://www.saucedemo.com/"
+          },
+          {
+            "id": "tc03_s2",
+            "action": "fill",
+            "targetDescription": "Enter password only",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillPassword",
+            "value": "secret_sauce"
+          },
+          {
+            "id": "tc03_s3",
+            "action": "tap",
+            "targetDescription": "Click Login button",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "clickLoginButton"
+          },
+          {
+            "id": "tc03_s4",
+            "action": "waitForVisible",
+            "targetDescription": "Login error container",
+            "locatorHint": "[data-test='error']",
+            "value": "5000"
+          },
+          {
+            "id": "tc03_s5",
+            "action": "assertContainsText",
+            "targetDescription": "Assert error text",
+            "locatorHint": "[data-test='error']",
+            "assertion": "Epic sadface: Username is required"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "bc8e39dd-e450-4183-9508-54dc6c08ec6e",
+        "title": "Login with invalid username and password shows mismatch error",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc04_s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Saucedemo",
+            "value": "https://www.saucedemo.com/"
+          },
+          {
+            "id": "tc04_s2",
+            "action": "fill",
+            "targetDescription": "Enter invalid username",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillUsername",
+            "value": "not_a_user"
+          },
+          {
+            "id": "tc04_s3",
+            "action": "fill",
+            "targetDescription": "Enter invalid password",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillPassword",
+            "value": "wrong_password"
+          },
+          {
+            "id": "tc04_s4",
+            "action": "tap",
+            "targetDescription": "Click Login button",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "clickLoginButton"
+          },
+          {
+            "id": "tc04_s5",
+            "action": "waitForVisible",
+            "targetDescription": "Login error container",
+            "locatorHint": "[data-test='error']",
+            "value": "5000"
+          },
+          {
+            "id": "tc04_s6",
+            "action": "assertContainsText",
+            "targetDescription": "Assert mismatch error",
+            "locatorHint": "[data-test='error']",
+            "assertion": "Epic sadface: Username and password do not match any user in this service"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "c7646d32-a31a-446e-a6ee-d7e375546dd4",
+        "title": "Login with locked_out_user shows locked out message",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc05_s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Saucedemo",
+            "value": "https://www.saucedemo.com/"
+          },
+          {
+            "id": "tc05_s2",
+            "action": "fill",
+            "targetDescription": "Enter locked out username",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillUsername",
+            "value": "locked_out_user"
+          },
+          {
+            "id": "tc05_s3",
+            "action": "fill",
+            "targetDescription": "Enter valid password",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillPassword",
+            "value": "secret_sauce"
+          },
+          {
+            "id": "tc05_s4",
+            "action": "tap",
+            "targetDescription": "Click Login button",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "clickLoginButton"
+          },
+          {
+            "id": "tc05_s5",
+            "action": "waitForVisible",
+            "targetDescription": "Login error container",
+            "locatorHint": "[data-test='error']",
+            "value": "5000"
+          },
+          {
+            "id": "tc05_s6",
+            "action": "assertContainsText",
+            "targetDescription": "Assert locked out message",
+            "locatorHint": "[data-test='error']",
+            "assertion": "Epic sadface: Sorry, this user has been locked out."
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "71f267e9-05e1-46f0-a0e2-75d502aa9e6e",
+        "title": "Login with SQL injection payload is rejected with mismatch error",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc06_s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Saucedemo",
+            "value": "https://www.saucedemo.com/"
+          },
+          {
+            "id": "tc06_s2",
+            "action": "fill",
+            "targetDescription": "Enter SQLi username",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillUsername",
+            "value": "' OR '1'='1"
+          },
+          {
+            "id": "tc06_s3",
+            "action": "fill",
+            "targetDescription": "Enter SQLi password",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillPassword",
+            "value": "' OR '1'='1"
+          },
+          {
+            "id": "tc06_s4",
+            "action": "tap",
+            "targetDescription": "Click Login button",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "clickLoginButton"
+          },
+          {
+            "id": "tc06_s5",
+            "action": "waitForVisible",
+            "targetDescription": "Login error container",
+            "locatorHint": "[data-test='error']",
+            "value": "5000"
+          },
+          {
+            "id": "tc06_s6",
+            "action": "assertContainsText",
+            "targetDescription": "Assert mismatch error",
+            "locatorHint": "[data-test='error']",
+            "assertion": "Epic sadface: Username and password do not match any user in this service"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "c3227a87-9cfa-4d80-aad3-2f6895f098c4",
+        "title": "Login with XSS payload is rejected with mismatch error",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc07_s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Saucedemo",
+            "value": "https://www.saucedemo.com/"
+          },
+          {
+            "id": "tc07_s2",
+            "action": "fill",
+            "targetDescription": "Enter XSS username",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillUsername",
+            "value": "<script>alert(1)</script>"
+          },
+          {
+            "id": "tc07_s3",
+            "action": "fill",
+            "targetDescription": "Enter XSS password",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillPassword",
+            "value": "<img src=x onerror=alert(1)>"
+          },
+          {
+            "id": "tc07_s4",
+            "action": "tap",
+            "targetDescription": "Click Login button",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "clickLoginButton"
+          },
+          {
+            "id": "tc07_s5",
+            "action": "waitForVisible",
+            "targetDescription": "Login error container",
+            "locatorHint": "[data-test='error']",
+            "value": "5000"
+          },
+          {
+            "id": "tc07_s6",
+            "action": "assertContainsText",
+            "targetDescription": "Assert mismatch error",
+            "locatorHint": "[data-test='error']",
+            "assertion": "Epic sadface: Username and password do not match any user in this service"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "2eb11d2a-e5d7-48a1-b151-1cc391978451",
+        "title": "Login with very long credentials is rejected with mismatch error",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc08_s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Saucedemo",
+            "value": "https://www.saucedemo.com/"
+          },
+          {
+            "id": "tc08_s2",
+            "action": "fill",
+            "targetDescription": "Enter long username",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillUsername",
+            "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "id": "tc08_s3",
+            "action": "fill",
+            "targetDescription": "Enter long password",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillPassword",
+            "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "id": "tc08_s4",
+            "action": "tap",
+            "targetDescription": "Click Login button",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "clickLoginButton"
+          },
+          {
+            "id": "tc08_s5",
+            "action": "waitForVisible",
+            "targetDescription": "Login error container",
+            "locatorHint": "[data-test='error']",
+            "value": "5000"
+          },
+          {
+            "id": "tc08_s6",
+            "action": "assertContainsText",
+            "targetDescription": "Assert mismatch error",
+            "locatorHint": "[data-test='error']",
+            "assertion": "Epic sadface: Username and password do not match any user in this service"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "3c07175f-9007-4bd9-95f1-8afe991db410",
+        "title": "Unauthorized direct access to /inventory.html redirects to login",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc09_s1",
+            "action": "openUrl",
+            "targetDescription": "Open inventory directly",
+            "value": "https://www.saucedemo.com/inventory.html"
+          },
+          {
+            "id": "tc09_s2",
+            "action": "assertVisible",
+            "targetDescription": "Login button visible",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "expectLoginButtonVisible"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "1ad686ec-de70-4456-98da-210a6d1b74d1",
+        "title": "Unauthorized direct access to /cart.html redirects to login",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc10_s1",
+            "action": "openUrl",
+            "targetDescription": "Open cart directly",
+            "value": "https://www.saucedemo.com/cart.html"
+          },
+          {
+            "id": "tc10_s2",
+            "action": "assertVisible",
+            "targetDescription": "Login button visible",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "expectLoginButtonVisible"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "63eec4fd-4f46-468b-ac1f-74962c9313be",
+        "title": "Unauthorized direct access to /checkout-step-one.html redirects to login",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc11_s1",
+            "action": "openUrl",
+            "targetDescription": "Open checkout step one directly",
+            "value": "https://www.saucedemo.com/checkout-step-one.html"
+          },
+          {
+            "id": "tc11_s2",
+            "action": "assertVisible",
+            "targetDescription": "Login button visible",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "expectLoginButtonVisible"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "cc7dfc0d-5c98-4809-8065-3db5d1c870e0",
+        "title": "Unauthorized direct access to /checkout-step-two.html redirects to login",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc12_s1",
+            "action": "openUrl",
+            "targetDescription": "Open checkout step two directly",
+            "value": "https://www.saucedemo.com/checkout-step-two.html"
+          },
+          {
+            "id": "tc12_s2",
+            "action": "assertVisible",
+            "targetDescription": "Login button visible",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "expectLoginButtonVisible"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "675481bb-2389-4b25-a7e3-e3b8ca016c12",
+        "title": "Unauthorized direct access to /checkout-complete.html redirects to login",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc13_s1",
+            "action": "openUrl",
+            "targetDescription": "Open checkout complete directly",
+            "value": "https://www.saucedemo.com/checkout-complete.html"
+          },
+          {
+            "id": "tc13_s2",
+            "action": "assertVisible",
+            "targetDescription": "Login button visible",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "expectLoginButtonVisible"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "42d9b5e6-2850-40b4-9f3b-33569fd5933c",
+        "title": "Post-logout browser back does not restore authenticated session",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc14_s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Saucedemo",
+            "value": "https://www.saucedemo.com/"
+          },
+          {
+            "id": "tc14_s2",
+            "action": "fill",
+            "targetDescription": "Enter valid username",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillUsername",
+            "value": "standard_user"
+          },
+          {
+            "id": "tc14_s3",
+            "action": "fill",
+            "targetDescription": "Enter valid password",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillPassword",
+            "value": "secret_sauce"
+          },
+          {
+            "id": "tc14_s4",
+            "action": "tap",
+            "targetDescription": "Click Login button",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "clickLoginButton"
+          },
+          {
+            "id": "tc14_s5",
+            "action": "assertVisible",
+            "targetDescription": "Products title visible",
+            "screenName": "ProductsPage",
+            "pageObjectMethod": "expectTitleVisible"
+          },
+          {
+            "id": "tc14_s6",
+            "action": "tap",
+            "targetDescription": "Open burger menu",
+            "screenName": "ProductsPage",
+            "pageObjectMethod": "clickBurgerMenuButton"
+          },
+          {
+            "id": "tc14_s7",
+            "action": "assertVisible",
+            "targetDescription": "Logout link visible",
+            "screenName": "ProductsPage",
+            "pageObjectMethod": "expectLogoutLinkVisible"
+          },
+          {
+            "id": "tc14_s8",
+            "action": "tap",
+            "targetDescription": "Click logout",
+            "screenName": "ProductsPage",
+            "pageObjectMethod": "clickLogoutLink"
+          },
+          {
+            "id": "tc14_s9",
+            "action": "back",
+            "targetDescription": "Navigate back in browser"
+          },
+          {
+            "id": "tc14_s10",
+            "action": "assertVisible",
+            "targetDescription": "Login button visible after back",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "expectLoginButtonVisible"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "99ecfef3-6557-44dd-9272-bbf0b908cf09",
+        "title": "Checkout Step One with all fields empty shows 'First Name is required'",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc15_s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Saucedemo",
+            "value": "https://www.saucedemo.com/"
+          },
+          {
+            "id": "tc15_s2",
+            "action": "fill",
+            "targetDescription": "Enter valid username",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillUsername",
+            "value": "standard_user"
+          },
+          {
+            "id": "tc15_s3",
+            "action": "fill",
+            "targetDescription": "Enter valid password",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillPassword",
+            "value": "secret_sauce"
+          },
+          {
+            "id": "tc15_s4",
+            "action": "tap",
+            "targetDescription": "Click Login button",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "clickLoginButton"
+          },
+          {
+            "id": "tc15_s5",
+            "action": "tap",
+            "targetDescription": "Add Backpack to cart",
+            "screenName": "ProductsPage",
+            "pageObjectMethod": "clickAddBackpack"
+          },
+          {
+            "id": "tc15_s6",
+            "action": "tap",
+            "targetDescription": "Open Cart",
+            "screenName": "ProductsPage",
+            "pageObjectMethod": "clickCartLink"
+          },
+          {
+            "id": "tc15_s7",
+            "action": "tap",
+            "targetDescription": "Click Checkout",
+            "screenName": "CartPage",
+            "pageObjectMethod": "clickCheckoutSauceLabsBackpack"
+          },
+          {
+            "id": "tc15_s8",
+            "action": "tap",
+            "targetDescription": "Continue with empty fields",
+            "screenName": "CheckoutStepOnePage",
+            "pageObjectMethod": "clickContinue"
+          },
+          {
+            "id": "tc15_s9",
+            "action": "waitForVisible",
+            "targetDescription": "Checkout error container",
+            "locatorHint": "[data-test='error']",
+            "value": "5000"
+          },
+          {
+            "id": "tc15_s10",
+            "action": "assertContainsText",
+            "targetDescription": "Assert first name required",
+            "locatorHint": "[data-test='error']",
+            "assertion": "Error: First Name is required"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "46ab3c90-68a7-4469-85c8-aa4135821e12",
+        "title": "Checkout Step One missing last name shows 'Last Name is required'",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc16_s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Saucedemo",
+            "value": "https://www.saucedemo.com/"
+          },
+          {
+            "id": "tc16_s2",
+            "action": "fill",
+            "targetDescription": "Enter valid username",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillUsername",
+            "value": "standard_user"
+          },
+          {
+            "id": "tc16_s3",
+            "action": "fill",
+            "targetDescription": "Enter valid password",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillPassword",
+            "value": "secret_sauce"
+          },
+          {
+            "id": "tc16_s4",
+            "action": "tap",
+            "targetDescription": "Click Login button",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "clickLoginButton"
+          },
+          {
+            "id": "tc16_s5",
+            "action": "tap",
+            "targetDescription": "Add Backpack to cart",
+            "screenName": "ProductsPage",
+            "pageObjectMethod": "clickAddBackpack"
+          },
+          {
+            "id": "tc16_s6",
+            "action": "tap",
+            "targetDescription": "Open Cart",
+            "screenName": "ProductsPage",
+            "pageObjectMethod": "clickCartLink"
+          },
+          {
+            "id": "tc16_s7",
+            "action": "tap",
+            "targetDescription": "Click Checkout",
+            "screenName": "CartPage",
+            "pageObjectMethod": "clickCheckoutSauceLabsBackpack"
+          },
+          {
+            "id": "tc16_s8",
+            "action": "fill",
+            "targetDescription": "Enter first name",
+            "screenName": "CheckoutStepOnePage",
+            "pageObjectMethod": "fillFirstname",
+            "value": "John"
+          },
+          {
+            "id": "tc16_s9",
+            "action": "fill",
+            "targetDescription": "Enter postal code",
+            "screenName": "CheckoutStepOnePage",
+            "pageObjectMethod": "fillPostalcode",
+            "value": "12345"
+          },
+          {
+            "id": "tc16_s10",
+            "action": "tap",
+            "targetDescription": "Continue with missing last name",
+            "screenName": "CheckoutStepOnePage",
+            "pageObjectMethod": "clickContinue"
+          },
+          {
+            "id": "tc16_s11",
+            "action": "waitForVisible",
+            "targetDescription": "Checkout error container",
+            "locatorHint": "[data-test='error']",
+            "value": "5000"
+          },
+          {
+            "id": "tc16_s12",
+            "action": "assertContainsText",
+            "targetDescription": "Assert last name required",
+            "locatorHint": "[data-test='error']",
+            "assertion": "Error: Last Name is required"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "114ada20-bae7-46da-8e27-60fdcfd283cb",
+        "title": "Checkout Step One missing postal code shows 'Postal Code is required'",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc17_s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Saucedemo",
+            "value": "https://www.saucedemo.com/"
+          },
+          {
+            "id": "tc17_s2",
+            "action": "fill",
+            "targetDescription": "Enter valid username",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillUsername",
+            "value": "standard_user"
+          },
+          {
+            "id": "tc17_s3",
+            "action": "fill",
+            "targetDescription": "Enter valid password",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillPassword",
+            "value": "secret_sauce"
+          },
+          {
+            "id": "tc17_s4",
+            "action": "tap",
+            "targetDescription": "Click Login button",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "clickLoginButton"
+          },
+          {
+            "id": "tc17_s5",
+            "action": "tap",
+            "targetDescription": "Add Backpack to cart",
+            "screenName": "ProductsPage",
+            "pageObjectMethod": "clickAddBackpack"
+          },
+          {
+            "id": "tc17_s6",
+            "action": "tap",
+            "targetDescription": "Open Cart",
+            "screenName": "ProductsPage",
+            "pageObjectMethod": "clickCartLink"
+          },
+          {
+            "id": "tc17_s7",
+            "action": "tap",
+            "targetDescription": "Click Checkout",
+            "screenName": "CartPage",
+            "pageObjectMethod": "clickCheckoutSauceLabsBackpack"
+          },
+          {
+            "id": "tc17_s8",
+            "action": "fill",
+            "targetDescription": "Enter first name",
+            "screenName": "CheckoutStepOnePage",
+            "pageObjectMethod": "fillFirstname",
+            "value": "John"
+          },
+          {
+            "id": "tc17_s9",
+            "action": "fill",
+            "targetDescription": "Enter last name",
+            "screenName": "CheckoutStepOnePage",
+            "pageObjectMethod": "fillLastname",
+            "value": "Doe"
+          },
+          {
+            "id": "tc17_s10",
+            "action": "tap",
+            "targetDescription": "Continue with missing postal code",
+            "screenName": "CheckoutStepOnePage",
+            "pageObjectMethod": "clickContinue"
+          },
+          {
+            "id": "tc17_s11",
+            "action": "waitForVisible",
+            "targetDescription": "Checkout error container",
+            "locatorHint": "[data-test='error']",
+            "value": "5000"
+          },
+          {
+            "id": "tc17_s12",
+            "action": "assertContainsText",
+            "targetDescription": "Assert postal code required",
+            "locatorHint": "[data-test='error']",
+            "assertion": "Error: Postal Code is required"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "569f4522-c8f5-41a2-8a2a-3afeebd206b8",
+        "title": "Unauthorized direct access to product details page redirects to login",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc18_s1",
+            "action": "openUrl",
+            "targetDescription": "Open inventory item directly",
+            "value": "https://www.saucedemo.com/inventory-item.html?id=4"
+          },
+          {
+            "id": "tc18_s2",
+            "action": "assertVisible",
+            "targetDescription": "Login button visible",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "expectLoginButtonVisible"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "10ffeaa1-4937-47dd-8c22-f194db67e6a2",
+        "title": "Login with uppercase username fails with mismatch error",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc19_s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Saucedemo",
+            "value": "https://www.saucedemo.com/"
+          },
+          {
+            "id": "tc19_s2",
+            "action": "fill",
+            "targetDescription": "Enter uppercase username",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillUsername",
+            "value": "STANDARD_USER"
+          },
+          {
+            "id": "tc19_s3",
+            "action": "fill",
+            "targetDescription": "Enter valid password",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillPassword",
+            "value": "secret_sauce"
+          },
+          {
+            "id": "tc19_s4",
+            "action": "tap",
+            "targetDescription": "Click Login button",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "clickLoginButton"
+          },
+          {
+            "id": "tc19_s5",
+            "action": "waitForVisible",
+            "targetDescription": "Login error container",
+            "locatorHint": "[data-test='error']",
+            "value": "5000"
+          },
+          {
+            "id": "tc19_s6",
+            "action": "assertContainsText",
+            "targetDescription": "Assert mismatch error",
+            "locatorHint": "[data-test='error']",
+            "assertion": "Epic sadface: Username and password do not match any user in this service"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "cc406a38-b516-40d2-931f-87d3086335c3",
+        "title": "Login with correct username and wrong password shows mismatch error",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "tc20_s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Saucedemo",
+            "value": "https://www.saucedemo.com/"
+          },
+          {
+            "id": "tc20_s2",
+            "action": "fill",
+            "targetDescription": "Enter valid username",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillUsername",
+            "value": "standard_user"
+          },
+          {
+            "id": "tc20_s3",
+            "action": "fill",
+            "targetDescription": "Enter wrong password",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "fillPassword",
+            "value": "wrong_password"
+          },
+          {
+            "id": "tc20_s4",
+            "action": "tap",
+            "targetDescription": "Click Login button",
+            "screenName": "LoginPage",
+            "pageObjectMethod": "clickLoginButton"
+          },
+          {
+            "id": "tc20_s5",
+            "action": "waitForVisible",
+            "targetDescription": "Login error container",
+            "locatorHint": "[data-test='error']",
+            "value": "5000"
+          },
+          {
+            "id": "tc20_s6",
+            "action": "assertContainsText",
+            "targetDescription": "Assert mismatch error",
+            "locatorHint": "[data-test='error']",
+            "assertion": "Epic sadface: Username and password do not match any user in this service"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      }
+    ]
+  }
+}

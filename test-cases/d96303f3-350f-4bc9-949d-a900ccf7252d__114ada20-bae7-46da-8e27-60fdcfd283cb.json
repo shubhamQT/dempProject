@@ -1,0 +1,108 @@
+{
+  "id": "114ada20-bae7-46da-8e27-60fdcfd283cb",
+  "testPlanId": "d96303f3-350f-4bc9-949d-a900ccf7252d",
+  "requirementId": "d64c7581-d0e0-4d7d-9ee2-d71d325431b7",
+  "suiteName": "Saucedemo Smoke - Negative Scenarios",
+  "case": {
+    "id": "114ada20-bae7-46da-8e27-60fdcfd283cb",
+    "title": "Checkout Step One missing postal code shows 'Postal Code is required'",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "tc17_s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Saucedemo",
+        "value": "https://www.saucedemo.com/"
+      },
+      {
+        "id": "tc17_s2",
+        "action": "fill",
+        "targetDescription": "Enter valid username",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillUsername",
+        "value": "standard_user"
+      },
+      {
+        "id": "tc17_s3",
+        "action": "fill",
+        "targetDescription": "Enter valid password",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillPassword",
+        "value": "secret_sauce"
+      },
+      {
+        "id": "tc17_s4",
+        "action": "tap",
+        "targetDescription": "Click Login button",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "clickLoginButton"
+      },
+      {
+        "id": "tc17_s5",
+        "action": "tap",
+        "targetDescription": "Add Backpack to cart",
+        "screenName": "ProductsPage",
+        "pageObjectMethod": "clickAddBackpack"
+      },
+      {
+        "id": "tc17_s6",
+        "action": "tap",
+        "targetDescription": "Open Cart",
+        "screenName": "ProductsPage",
+        "pageObjectMethod": "clickCartLink"
+      },
+      {
+        "id": "tc17_s7",
+        "action": "tap",
+        "targetDescription": "Click Checkout",
+        "screenName": "CartPage",
+        "pageObjectMethod": "clickCheckoutSauceLabsBackpack"
+      },
+      {
+        "id": "tc17_s8",
+        "action": "fill",
+        "targetDescription": "Enter first name",
+        "screenName": "CheckoutStepOnePage",
+        "pageObjectMethod": "fillFirstname",
+        "value": "John"
+      },
+      {
+        "id": "tc17_s9",
+        "action": "fill",
+        "targetDescription": "Enter last name",
+        "screenName": "CheckoutStepOnePage",
+        "pageObjectMethod": "fillLastname",
+        "value": "Doe"
+      },
+      {
+        "id": "tc17_s10",
+        "action": "tap",
+        "targetDescription": "Continue with missing postal code",
+        "screenName": "CheckoutStepOnePage",
+        "pageObjectMethod": "clickContinue"
+      },
+      {
+        "id": "tc17_s11",
+        "action": "waitForVisible",
+        "targetDescription": "Checkout error container",
+        "locatorHint": "[data-test='error']",
+        "value": "5000"
+      },
+      {
+        "id": "tc17_s12",
+        "action": "assertContainsText",
+        "targetDescription": "Assert postal code required",
+        "locatorHint": "[data-test='error']",
+        "assertion": "Error: Postal Code is required"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

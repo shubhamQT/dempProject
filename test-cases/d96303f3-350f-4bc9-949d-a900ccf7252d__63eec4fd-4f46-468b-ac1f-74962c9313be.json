@@ -1,0 +1,34 @@
+{
+  "id": "63eec4fd-4f46-468b-ac1f-74962c9313be",
+  "testPlanId": "d96303f3-350f-4bc9-949d-a900ccf7252d",
+  "requirementId": "d64c7581-d0e0-4d7d-9ee2-d71d325431b7",
+  "suiteName": "Saucedemo Smoke - Negative Scenarios",
+  "case": {
+    "id": "63eec4fd-4f46-468b-ac1f-74962c9313be",
+    "title": "Unauthorized direct access to /checkout-step-one.html redirects to login",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "tc11_s1",
+        "action": "openUrl",
+        "targetDescription": "Open checkout step one directly",
+        "value": "https://www.saucedemo.com/checkout-step-one.html"
+      },
+      {
+        "id": "tc11_s2",
+        "action": "assertVisible",
+        "targetDescription": "Login button visible",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "expectLoginButtonVisible"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

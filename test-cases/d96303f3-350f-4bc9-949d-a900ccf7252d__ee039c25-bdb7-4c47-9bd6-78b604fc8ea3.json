@@ -1,0 +1,48 @@
+{
+  "id": "ee039c25-bdb7-4c47-9bd6-78b604fc8ea3",
+  "testPlanId": "d96303f3-350f-4bc9-949d-a900ccf7252d",
+  "requirementId": "d64c7581-d0e0-4d7d-9ee2-d71d325431b7",
+  "suiteName": "Saucedemo Smoke - Negative Scenarios",
+  "case": {
+    "id": "ee039c25-bdb7-4c47-9bd6-78b604fc8ea3",
+    "title": "Login with both fields empty shows 'Username is required'",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "tc01_s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Saucedemo",
+        "value": "https://www.saucedemo.com/"
+      },
+      {
+        "id": "tc01_s2",
+        "action": "tap",
+        "targetDescription": "Click Login button",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "clickLoginButton"
+      },
+      {
+        "id": "tc01_s3",
+        "action": "waitForVisible",
+        "targetDescription": "Login error container",
+        "locatorHint": "[data-test='error']",
+        "value": "5000"
+      },
+      {
+        "id": "tc01_s4",
+        "action": "assertContainsText",
+        "targetDescription": "Assert error text",
+        "locatorHint": "[data-test='error']",
+        "assertion": "Epic sadface: Username is required"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

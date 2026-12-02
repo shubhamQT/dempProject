@@ -1,0 +1,56 @@
+{
+  "id": "5ef62ac7-5743-4a0b-844a-1d061c387add",
+  "testPlanId": "d96303f3-350f-4bc9-949d-a900ccf7252d",
+  "requirementId": "d64c7581-d0e0-4d7d-9ee2-d71d325431b7",
+  "suiteName": "Saucedemo Smoke - Negative Scenarios",
+  "case": {
+    "id": "5ef62ac7-5743-4a0b-844a-1d061c387add",
+    "title": "Login with missing username shows 'Username is required'",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "tc03_s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Saucedemo",
+        "value": "https://www.saucedemo.com/"
+      },
+      {
+        "id": "tc03_s2",
+        "action": "fill",
+        "targetDescription": "Enter password only",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillPassword",
+        "value": "secret_sauce"
+      },
+      {
+        "id": "tc03_s3",
+        "action": "tap",
+        "targetDescription": "Click Login button",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "clickLoginButton"
+      },
+      {
+        "id": "tc03_s4",
+        "action": "waitForVisible",
+        "targetDescription": "Login error container",
+        "locatorHint": "[data-test='error']",
+        "value": "5000"
+      },
+      {
+        "id": "tc03_s5",
+        "action": "assertContainsText",
+        "targetDescription": "Assert error text",
+        "locatorHint": "[data-test='error']",
+        "assertion": "Epic sadface: Username is required"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

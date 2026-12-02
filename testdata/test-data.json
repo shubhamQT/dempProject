@@ -10,5 +10,59 @@
   "addAProductFromProductsPageUpdatesCartBadgeTo1": {
     "enterValidUsername": "standard_user",
     "enterValidPassword": "secret_sauce"
+  },
+  "loginWithMissingPasswordShowsPasswordIsRequired": {
+    "enterUsername": "standard_user"
+  },
+  "loginWithMissingUsernameShowsUsernameIsRequired": {
+    "enterPasswordOnly": "secret_sauce"
+  },
+  "loginWithInvalidUsernameAndPasswordShowsMismatchError": {
+    "enterInvalidUsername": "not_a_user",
+    "enterInvalidPassword": "wrong_password"
+  },
+  "loginWithLockedOutUserShowsLockedOutMessage": {
+    "enterLockedOutUsername": "locked_out_user",
+    "enterValidPassword": "secret_sauce"
+  },
+  "loginWithSqlInjectionPayloadIsRejectedWithMismatchError": {
+    "enterSqliUsername": "' OR '1'='1",
+    "enterSqliPassword": "' OR '1'='1"
+  },
+  "loginWithXssPayloadIsRejectedWithMismatchError": {
+    "enterXssUsername": "<script>alert(1)</script>",
+    "enterXssPassword": "<img src=x onerror=alert(1)>"
+  },
+  "loginWithVeryLongCredentialsIsRejectedWithMismatchError": {
+    "enterLongUsername": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "enterLongPassword": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "postLogoutBrowserBackDoesNotRestoreAuthenticatedSession": {
+    "enterValidUsername": "standard_user",
+    "enterValidPassword": "secret_sauce"
+  },
+  "checkoutStepOneWithAllFieldsEmptyShowsFirstNameIsRequired": {
+    "enterValidUsername": "standard_user",
+    "enterValidPassword": "secret_sauce"
+  },
+  "checkoutStepOneMissingLastNameShowsLastNameIsRequired": {
+    "enterValidUsername": "standard_user",
+    "enterValidPassword": "secret_sauce",
+    "enterFirstName": "John",
+    "enterPostalCode": "12345"
+  },
+  "checkoutStepOneMissingPostalCodeShowsPostalCodeIsRequired": {
+    "enterValidUsername": "standard_user",
+    "enterValidPassword": "secret_sauce",
+    "enterFirstName": "John",
+    "enterLastName": "Doe"
+  },
+  "loginWithUppercaseUsernameFailsWithMismatchError": {
+    "enterUppercaseUsername": "STANDARD_USER",
+    "enterValidPassword": "secret_sauce"
+  },
+  "loginWithCorrectUsernameAndWrongPasswordShowsMismatchError": {
+    "enterValidUsername": "standard_user",
+    "enterWrongPassword": "wrong_password"
   }
 }

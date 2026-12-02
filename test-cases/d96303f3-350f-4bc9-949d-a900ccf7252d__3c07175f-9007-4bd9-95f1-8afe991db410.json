@@ -1,0 +1,34 @@
+{
+  "id": "3c07175f-9007-4bd9-95f1-8afe991db410",
+  "testPlanId": "d96303f3-350f-4bc9-949d-a900ccf7252d",
+  "requirementId": "d64c7581-d0e0-4d7d-9ee2-d71d325431b7",
+  "suiteName": "Saucedemo Smoke - Negative Scenarios",
+  "case": {
+    "id": "3c07175f-9007-4bd9-95f1-8afe991db410",
+    "title": "Unauthorized direct access to /inventory.html redirects to login",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "tc09_s1",
+        "action": "openUrl",
+        "targetDescription": "Open inventory directly",
+        "value": "https://www.saucedemo.com/inventory.html"
+      },
+      {
+        "id": "tc09_s2",
+        "action": "assertVisible",
+        "targetDescription": "Login button visible",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "expectLoginButtonVisible"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

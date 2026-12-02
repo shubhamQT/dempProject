@@ -1,0 +1,90 @@
+{
+  "id": "42d9b5e6-2850-40b4-9f3b-33569fd5933c",
+  "testPlanId": "d96303f3-350f-4bc9-949d-a900ccf7252d",
+  "requirementId": "d64c7581-d0e0-4d7d-9ee2-d71d325431b7",
+  "suiteName": "Saucedemo Smoke - Negative Scenarios",
+  "case": {
+    "id": "42d9b5e6-2850-40b4-9f3b-33569fd5933c",
+    "title": "Post-logout browser back does not restore authenticated session",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "tc14_s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Saucedemo",
+        "value": "https://www.saucedemo.com/"
+      },
+      {
+        "id": "tc14_s2",
+        "action": "fill",
+        "targetDescription": "Enter valid username",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillUsername",
+        "value": "standard_user"
+      },
+      {
+        "id": "tc14_s3",
+        "action": "fill",
+        "targetDescription": "Enter valid password",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillPassword",
+        "value": "secret_sauce"
+      },
+      {
+        "id": "tc14_s4",
+        "action": "tap",
+        "targetDescription": "Click Login button",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "clickLoginButton"
+      },
+      {
+        "id": "tc14_s5",
+        "action": "assertVisible",
+        "targetDescription": "Products title visible",
+        "screenName": "ProductsPage",
+        "pageObjectMethod": "expectTitleVisible"
+      },
+      {
+        "id": "tc14_s6",
+        "action": "tap",
+        "targetDescription": "Open burger menu",
+        "screenName": "ProductsPage",
+        "pageObjectMethod": "clickBurgerMenuButton"
+      },
+      {
+        "id": "tc14_s7",
+        "action": "assertVisible",
+        "targetDescription": "Logout link visible",
+        "screenName": "ProductsPage",
+        "pageObjectMethod": "expectLogoutLinkVisible"
+      },
+      {
+        "id": "tc14_s8",
+        "action": "tap",
+        "targetDescription": "Click logout",
+        "screenName": "ProductsPage",
+        "pageObjectMethod": "clickLogoutLink"
+      },
+      {
+        "id": "tc14_s9",
+        "action": "back",
+        "targetDescription": "Navigate back in browser"
+      },
+      {
+        "id": "tc14_s10",
+        "action": "assertVisible",
+        "targetDescription": "Login button visible after back",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "expectLoginButtonVisible"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

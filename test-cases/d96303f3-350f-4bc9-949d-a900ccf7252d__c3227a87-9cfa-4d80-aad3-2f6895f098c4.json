@@ -1,0 +1,64 @@
+{
+  "id": "c3227a87-9cfa-4d80-aad3-2f6895f098c4",
+  "testPlanId": "d96303f3-350f-4bc9-949d-a900ccf7252d",
+  "requirementId": "d64c7581-d0e0-4d7d-9ee2-d71d325431b7",
+  "suiteName": "Saucedemo Smoke - Negative Scenarios",
+  "case": {
+    "id": "c3227a87-9cfa-4d80-aad3-2f6895f098c4",
+    "title": "Login with XSS payload is rejected with mismatch error",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "tc07_s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Saucedemo",
+        "value": "https://www.saucedemo.com/"
+      },
+      {
+        "id": "tc07_s2",
+        "action": "fill",
+        "targetDescription": "Enter XSS username",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillUsername",
+        "value": "<script>alert(1)</script>"
+      },
+      {
+        "id": "tc07_s3",
+        "action": "fill",
+        "targetDescription": "Enter XSS password",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillPassword",
+        "value": "<img src=x onerror=alert(1)>"
+      },
+      {
+        "id": "tc07_s4",
+        "action": "tap",
+        "targetDescription": "Click Login button",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "clickLoginButton"
+      },
+      {
+        "id": "tc07_s5",
+        "action": "waitForVisible",
+        "targetDescription": "Login error container",
+        "locatorHint": "[data-test='error']",
+        "value": "5000"
+      },
+      {
+        "id": "tc07_s6",
+        "action": "assertContainsText",
+        "targetDescription": "Assert mismatch error",
+        "locatorHint": "[data-test='error']",
+        "assertion": "Epic sadface: Username and password do not match any user in this service"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

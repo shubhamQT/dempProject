@@ -1,0 +1,64 @@
+{
+  "id": "10ffeaa1-4937-47dd-8c22-f194db67e6a2",
+  "testPlanId": "d96303f3-350f-4bc9-949d-a900ccf7252d",
+  "requirementId": "d64c7581-d0e0-4d7d-9ee2-d71d325431b7",
+  "suiteName": "Saucedemo Smoke - Negative Scenarios",
+  "case": {
+    "id": "10ffeaa1-4937-47dd-8c22-f194db67e6a2",
+    "title": "Login with uppercase username fails with mismatch error",
+    "priority": "P2",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "tc19_s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Saucedemo",
+        "value": "https://www.saucedemo.com/"
+      },
+      {
+        "id": "tc19_s2",
+        "action": "fill",
+        "targetDescription": "Enter uppercase username",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillUsername",
+        "value": "STANDARD_USER"
+      },
+      {
+        "id": "tc19_s3",
+        "action": "fill",
+        "targetDescription": "Enter valid password",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillPassword",
+        "value": "secret_sauce"
+      },
+      {
+        "id": "tc19_s4",
+        "action": "tap",
+        "targetDescription": "Click Login button",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "clickLoginButton"
+      },
+      {
+        "id": "tc19_s5",
+        "action": "waitForVisible",
+        "targetDescription": "Login error container",
+        "locatorHint": "[data-test='error']",
+        "value": "5000"
+      },
+      {
+        "id": "tc19_s6",
+        "action": "assertContainsText",
+        "targetDescription": "Assert mismatch error",
+        "locatorHint": "[data-test='error']",
+        "assertion": "Epic sadface: Username and password do not match any user in this service"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

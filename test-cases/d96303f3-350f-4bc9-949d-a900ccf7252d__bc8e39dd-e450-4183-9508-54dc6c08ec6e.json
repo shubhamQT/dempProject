@@ -1,0 +1,64 @@
+{
+  "id": "bc8e39dd-e450-4183-9508-54dc6c08ec6e",
+  "testPlanId": "d96303f3-350f-4bc9-949d-a900ccf7252d",
+  "requirementId": "d64c7581-d0e0-4d7d-9ee2-d71d325431b7",
+  "suiteName": "Saucedemo Smoke - Negative Scenarios",
+  "case": {
+    "id": "bc8e39dd-e450-4183-9508-54dc6c08ec6e",
+    "title": "Login with invalid username and password shows mismatch error",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "tc04_s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Saucedemo",
+        "value": "https://www.saucedemo.com/"
+      },
+      {
+        "id": "tc04_s2",
+        "action": "fill",
+        "targetDescription": "Enter invalid username",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillUsername",
+        "value": "not_a_user"
+      },
+      {
+        "id": "tc04_s3",
+        "action": "fill",
+        "targetDescription": "Enter invalid password",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillPassword",
+        "value": "wrong_password"
+      },
+      {
+        "id": "tc04_s4",
+        "action": "tap",
+        "targetDescription": "Click Login button",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "clickLoginButton"
+      },
+      {
+        "id": "tc04_s5",
+        "action": "waitForVisible",
+        "targetDescription": "Login error container",
+        "locatorHint": "[data-test='error']",
+        "value": "5000"
+      },
+      {
+        "id": "tc04_s6",
+        "action": "assertContainsText",
+        "targetDescription": "Assert mismatch error",
+        "locatorHint": "[data-test='error']",
+        "assertion": "Epic sadface: Username and password do not match any user in this service"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

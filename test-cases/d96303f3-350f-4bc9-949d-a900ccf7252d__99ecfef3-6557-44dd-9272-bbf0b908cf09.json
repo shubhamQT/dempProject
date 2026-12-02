@@ -1,0 +1,92 @@
+{
+  "id": "99ecfef3-6557-44dd-9272-bbf0b908cf09",
+  "testPlanId": "d96303f3-350f-4bc9-949d-a900ccf7252d",
+  "requirementId": "d64c7581-d0e0-4d7d-9ee2-d71d325431b7",
+  "suiteName": "Saucedemo Smoke - Negative Scenarios",
+  "case": {
+    "id": "99ecfef3-6557-44dd-9272-bbf0b908cf09",
+    "title": "Checkout Step One with all fields empty shows 'First Name is required'",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "tc15_s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Saucedemo",
+        "value": "https://www.saucedemo.com/"
+      },
+      {
+        "id": "tc15_s2",
+        "action": "fill",
+        "targetDescription": "Enter valid username",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillUsername",
+        "value": "standard_user"
+      },
+      {
+        "id": "tc15_s3",
+        "action": "fill",
+        "targetDescription": "Enter valid password",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "fillPassword",
+        "value": "secret_sauce"
+      },
+      {
+        "id": "tc15_s4",
+        "action": "tap",
+        "targetDescription": "Click Login button",
+        "screenName": "LoginPage",
+        "pageObjectMethod": "clickLoginButton"
+      },
+      {
+        "id": "tc15_s5",
+        "action": "tap",
+        "targetDescription": "Add Backpack to cart",
+        "screenName": "ProductsPage",
+        "pageObjectMethod": "clickAddBackpack"
+      },
+      {
+        "id": "tc15_s6",
+        "action": "tap",
+        "targetDescription": "Open Cart",
+        "screenName": "ProductsPage",
+        "pageObjectMethod": "clickCartLink"
+      },
+      {
+        "id": "tc15_s7",
+        "action": "tap",
+        "targetDescription": "Click Checkout",
+        "screenName": "CartPage",
+        "pageObjectMethod": "clickCheckoutSauceLabsBackpack"
+      },
+      {
+        "id": "tc15_s8",
+        "action": "tap",
+        "targetDescription": "Continue with empty fields",
+        "screenName": "CheckoutStepOnePage",
+        "pageObjectMethod": "clickContinue"
+      },
+      {
+        "id": "tc15_s9",
+        "action": "waitForVisible",
+        "targetDescription": "Checkout error container",
+        "locatorHint": "[data-test='error']",
+        "value": "5000"
+      },
+      {
+        "id": "tc15_s10",
+        "action": "assertContainsText",
+        "targetDescription": "Assert first name required",
+        "locatorHint": "[data-test='error']",
+        "assertion": "Error: First Name is required"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}
