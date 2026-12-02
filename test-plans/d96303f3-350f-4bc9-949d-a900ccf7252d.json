@@ -1096,6 +1096,90 @@
           "@negative",
           "@regression"
         ]
+      },
+      {
+        "id": "Login-with-uppercase-username-fails-with-mismatch-error-1796206690779",
+        "title": "Login with uppercase username fails with mismatch error",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "step-1",
+            "action": "openUrl",
+            "targetDescription": "navigate to https://qtsolv.com",
+            "value": "https://qtsolv.com"
+          },
+          {
+            "id": "step-2",
+            "action": "assertVisible",
+            "targetDescription": "Verify URL contains \"/careers/\"",
+            "screenName": "CareersPage",
+            "pageObjectMethod": "verifyOnPageUrl",
+            "customCode": "await careersPage.verifyOnPageUrl();"
+          },
+          {
+            "id": "step-3",
+            "action": "tap",
+            "targetDescription": "click on careers",
+            "screenName": "CareersPage",
+            "pageObjectMethod": "clickCareers"
+          },
+          {
+            "id": "step-4",
+            "action": "tap",
+            "targetDescription": "click on EXPLORE JOBS",
+            "screenName": "CareersPage",
+            "pageObjectMethod": "clickEXPLOREJobs"
+          }
+        ],
+        "tags": [
+          "recorder-import"
+        ]
+      },
+      {
+        "id": "Login-with-uppercase-username-fails-with-mismatch-error-1796206766751",
+        "title": "Login with uppercase username fails with mismatch error",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "step-1",
+            "action": "openUrl",
+            "targetDescription": "navigate to https://qtsolv.com",
+            "value": "https://qtsolv.com"
+          },
+          {
+            "id": "step-2",
+            "action": "assertVisible",
+            "targetDescription": "Verify URL contains \"/careers/\"",
+            "screenName": "CareersPage",
+            "pageObjectMethod": "verifyOnPageUrl",
+            "customCode": "await careersPage.verifyOnPageUrl();"
+          },
+          {
+            "id": "step-3",
+            "action": "tap",
+            "targetDescription": "click on careers",
+            "screenName": "CareersPage",
+            "pageObjectMethod": "clickCareers"
+          },
+          {
+            "id": "step-4",
+            "action": "tap",
+            "targetDescription": "click on EXPLORE JOBS",
+            "screenName": "CareersPage",
+            "pageObjectMethod": "clickEXPLOREJobs"
+          }
+        ],
+        "tags": [
+          "recorder-import"
+        ]
       }
     ]
   }
