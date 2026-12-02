@@ -2,8 +2,8 @@ import { test, expect } from '@support/fixtures';
 import env from '@support/env';
 
 test('record from recorder', { tag: ["@recorder-import","@P1","@case-record-from-recorder-1796232822018","@req-1a446ada-2e7b-4b5b-bc0b-f62b5ea95e2b"] }, async ({ page, careersPage }) => {
-  await test.step('Navigate to URL — Navigate to /careers/', async () => {
-    await page.goto('/careers/');
+  await test.step('Navigate to URL — Navigate to ""https://qtsolv.com/careers/"', async () => {
+    await page.goto('https://qtsolv.com/careers/');
   });
   await test.step('Verify URL contains "/careers/"', async () => {
     await careersPage.verifyOnPageUrl();
