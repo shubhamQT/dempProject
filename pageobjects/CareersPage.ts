@@ -15,6 +15,7 @@ import {
   expectFocused,
   expectHidden,
   expectPageTitle,
+  expectPageUrl,
   expectSelected,
   expectText,
   expectUnchecked,
@@ -43,11 +44,11 @@ import {
 export class CareersPage {
   private static readonly L = {
     careers: { strategy: 'role' as const, value: 'Careers', role: 'link', actionKind: 'link' as const },
-    eXPLOREJobs: { strategy: 'role' as const, value: 'EXPLORE JOBS', role: 'link', actionKind: 'link' as const },
+    eXPLOREJobs: { strategy: 'text' as const, value: 'Explore Jobs', actionKind: 'link' as const },
     jobTitle: { strategy: 'placeholder' as const, value: 'Job Title', actionKind: 'textbox' as const },
     jobLocations: { strategy: 'css' as const, value: '#select2-locationDropdown-container', actionKind: 'textbox' as const },
-    sEARCH: { strategy: 'role' as const, value: 'SEARCH', role: 'button', actionKind: 'button' as const },
-    vIEWDetails: { strategy: 'role' as const, value: 'VIEW DETAILS', role: 'link', actionKind: 'link' as const },
+    sEARCH: { strategy: 'role' as const, value: 'Search', role: 'button', actionKind: 'button' as const },
+    vIEWDetails: { strategy: 'role' as const, value: 'View Details', role: 'link', actionKind: 'link' as const },
     exploreJobs: { strategy: 'text' as const, value: 'Explore Jobs', role: 'generic', actionKind: 'textbox' as const },
     bengaluruIndia: { strategy: 'role' as const, value: 'Bengaluru, India', role: 'option', actionKind: 'textbox' as const },
     search: { strategy: 'role' as const, value: 'Search', role: 'button', actionKind: 'button' as const },
