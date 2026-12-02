@@ -1,0 +1,126 @@
+{
+  "id": "new-Test-with-all-changes-1796237201297",
+  "testPlanId": "b9c85544-3c6f-4109-85ca-3791b444eb18",
+  "requirementId": "1a446ada-2e7b-4b5b-bc0b-f62b5ea95e2b",
+  "suiteName": "recording test",
+  "case": {
+    "id": "new-Test-with-all-changes-1796237201297",
+    "title": "new Test with all changes",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "step-1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to /",
+        "value": "/"
+      },
+      {
+        "id": "step-2",
+        "action": "assertVisible",
+        "targetDescription": "Verify URL contains \"/\"",
+        "screenName": "HomePage",
+        "pageObjectMethod": "verifyOnPageUrl",
+        "customCode": "await homePage.verifyOnPageUrl();"
+      },
+      {
+        "id": "step-3",
+        "action": "tap",
+        "targetDescription": "Click \"Accept\"",
+        "screenName": "HomePage",
+        "pageObjectMethod": "clickAccept"
+      },
+      {
+        "id": "step-4",
+        "action": "assertVisible",
+        "targetDescription": "Verify URL contains \"/\"",
+        "screenName": "CareersPage",
+        "pageObjectMethod": "verifyOnPageUrl",
+        "customCode": "await careersPage.verifyOnPageUrl();"
+      },
+      {
+        "id": "step-5",
+        "action": "tap",
+        "targetDescription": "Click \"Careers\"",
+        "screenName": "CareersPage",
+        "pageObjectMethod": "clickCareers"
+      },
+      {
+        "id": "step-6",
+        "action": "tap",
+        "targetDescription": "Click \"Explore Jobs\"",
+        "screenName": "CareersPage",
+        "pageObjectMethod": "clickExploreJobs"
+      },
+      {
+        "id": "step-7",
+        "action": "fill",
+        "targetDescription": "Enter \"qa\" in \"Job Title\"",
+        "screenName": "CareersPage",
+        "pageObjectMethod": "fillJobTitle",
+        "value": "qa"
+      },
+      {
+        "id": "step-8",
+        "action": "wait",
+        "targetDescription": "wait for page load",
+        "customCode": "await page.waitForLoadState(\"load\");"
+      },
+      {
+        "id": "step-9",
+        "action": "tap",
+        "targetDescription": "Select \"Bengaluru, India\" from \"Job Locations\"",
+        "screenName": "CareersPage",
+        "pageObjectMethod": "clickJobLocations"
+      },
+      {
+        "id": "step-10",
+        "action": "tap",
+        "targetDescription": "Select \"Bengaluru, India\" from \"Job Locations\"",
+        "screenName": "CareersPage",
+        "pageObjectMethod": "clickBengaluruIndia"
+      },
+      {
+        "id": "step-11",
+        "action": "tap",
+        "targetDescription": "Click \"Search\"",
+        "screenName": "CareersPage",
+        "pageObjectMethod": "clickSearch"
+      },
+      {
+        "id": "step-12",
+        "action": "tap",
+        "targetDescription": "Click \"View Details\"",
+        "screenName": "CareersPage",
+        "pageObjectMethod": "clickViewDetails"
+      },
+      {
+        "id": "step-13",
+        "action": "assertVisible",
+        "targetDescription": "Verify URL contains \"/career-details/\"",
+        "screenName": "CareerDetailsPage",
+        "pageObjectMethod": "verifyOnPageUrl",
+        "customCode": "await careerDetailsPage.verifyOnPageUrl();"
+      },
+      {
+        "id": "step-14",
+        "action": "assertVisible",
+        "targetDescription": "Verify \"QA Automation (9945)\" is visible",
+        "screenName": "CareerDetailsPage",
+        "pageObjectMethod": "expectQaAutomation9945Visible"
+      },
+      {
+        "id": "step-15",
+        "action": "switchToNewTab",
+        "targetDescription": "open new tab and navigate to \"https://google.com\"",
+        "value": "https://google.com"
+      }
+    ],
+    "tags": [
+      "recorder-import"
+    ]
+  }
+}

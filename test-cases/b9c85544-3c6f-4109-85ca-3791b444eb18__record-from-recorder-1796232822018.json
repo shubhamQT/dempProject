@@ -1,0 +1,77 @@
+{
+  "id": "record-from-recorder-1796232822018",
+  "testPlanId": "b9c85544-3c6f-4109-85ca-3791b444eb18",
+  "requirementId": "1a446ada-2e7b-4b5b-bc0b-f62b5ea95e2b",
+  "suiteName": "recording test",
+  "case": {
+    "id": "record-from-recorder-1796232822018",
+    "title": "record from recorder",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "rec-smx6eqrzr1-1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to \"\"https://qtsolv.com/careers/\"",
+        "value": "https://qtsolv.com/careers/"
+      },
+      {
+        "id": "step-2",
+        "action": "assertVisible",
+        "targetDescription": "Verify URL contains \"/careers/\"",
+        "screenName": "CareersPage",
+        "pageObjectMethod": "verifyOnPageUrl",
+        "customCode": "await careersPage.verifyOnPageUrl();"
+      },
+      {
+        "id": "step-3",
+        "action": "tap",
+        "targetDescription": "Click \"Careers\"",
+        "screenName": "CareersPage",
+        "pageObjectMethod": "clickCareers"
+      },
+      {
+        "id": "rec-smx6fnnpa1-1",
+        "action": "tap",
+        "targetDescription": "Click \"Explore Jobs\"",
+        "screenName": "CareersPage",
+        "pageObjectMethod": "clickEXPLOREJobs"
+      },
+      {
+        "id": "step-5",
+        "action": "fill",
+        "targetDescription": "Enter \"qa\" in \"Job Title\"",
+        "screenName": "CareersPage",
+        "pageObjectMethod": "fillJobTitle",
+        "value": "qa"
+      },
+      {
+        "id": "step-6",
+        "action": "tap",
+        "targetDescription": "Click \"Job Locations\"",
+        "screenName": "CareersPage",
+        "pageObjectMethod": "clickJobLocations"
+      },
+      {
+        "id": "step-7",
+        "action": "tap",
+        "targetDescription": "Click \"SEARCH\"",
+        "screenName": "CareersPage",
+        "pageObjectMethod": "clickSEARCH"
+      },
+      {
+        "id": "step-8",
+        "action": "tap",
+        "targetDescription": "Click \"VIEW DETAILS\"",
+        "screenName": "CareersPage",
+        "pageObjectMethod": "clickVIEWDetails"
+      }
+    ],
+    "tags": [
+      "recorder-import"
+    ]
+  }
+}
